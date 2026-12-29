@@ -25,12 +25,29 @@ gaokao-bank/
 └── subjects/                # biology.json（生物配置）与 _template.json
 ```
 
+## 适配环境
+
+优先适配两个国内智能体环境：
+
+- **豆包办公（Doubao Work）**：安装到豆包办公的用户技能目录。
+- **WorkBuddy**：安装到 WorkBuddy 的用户技能目录。
+
+两者均可运行 S1–S5；S6 入库使用客户端资料库通道，需在已登录的豆包办公（Doubao Work）或 WorkBuddy 客户端内运行。其他支持 `SKILL.md` 的 Agent 环境也可运行 S1–S5，S6 需替换为目标平台的数据表/文件接口。
+
 ## 安装
 
-本技能适配豆包办公（Doubao Work）的 Agent 环境，安装位置为它的用户技能目录：
+把 `gaokao-bank` 文件夹放到对应平台的用户技能目录：
+
+**豆包办公（Doubao Work）**
 
 ```
 %LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\gaokao-bank
+```
+
+**WorkBuddy**
+
+```
+%USERPROFILE%\.workbuddy\skills\gaokao-bank
 ```
 
 ### 方式一：下载 zip（推荐）
@@ -40,7 +57,7 @@ curl.exe -L -o gaokao-bank.zip https://codeload.github.com/jomer527/gaokao-bank/
 Expand-Archive gaokao-bank.zip -DestinationPath .
 ```
 
-把解压出的 `gaokao-bank-main` 文件夹改名为 `gaokao-bank`，放进 `...\workspace\.user_skills\` 即可。
+把解压出的 `gaokao-bank-main` 文件夹改名为 `gaokao-bank`，放进上面任一平台的技能目录即可。
 
 ### 方式二：git clone
 
@@ -48,7 +65,7 @@ Expand-Archive gaokao-bank.zip -DestinationPath .
 git clone https://github.com/jomer527/gaokao-bank.git
 ```
 
-把克隆出的 `gaokao-bank` 文件夹放进 `...\workspace\.user_skills\`。
+把克隆出的 `gaokao-bank` 文件夹放进上面任一平台的技能目录。
 
 ## 使用
 
@@ -63,7 +80,7 @@ git clone https://github.com/jomer527/gaokao-bank.git
 ## 依赖与边界
 
 - Python 3 + Pillow（`pip install pillow`）
-- S1 下载由 Agent 通过浏览器操作完成；S6 入库需在 WorkBuddy 客户端内、已登录时运行
+- S1 下载由 Agent 通过浏览器操作完成；S6 入库需在已登录的豆包办公（Doubao Work）或 WorkBuddy 客户端内运行
 - 不适用于从零命题、改写题干、按题库拼卷出卷，以及题干为扫描图片的试卷
 - 仓库不包含学生答卷或个人信息
 
