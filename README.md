@@ -36,7 +36,7 @@ gaokao-bank/
 
 ## 安装
 
-把 `gaokao-bank` 文件夹放到对应平台的用户技能目录：
+所有支持 `SKILL.md` 技能的 Agent 环境都可以安装，不限于下面两个平台。把 `gaokao-bank` 文件夹放到对应平台的用户技能目录（或工作区目录）：
 
 **豆包办公（Doubao Work）**
 
@@ -50,6 +50,10 @@ gaokao-bank/
 %USERPROFILE%\.workbuddy\skills\gaokao-bank
 ```
 
+**其他 Agent 环境**
+
+放入对应 Agent 的技能目录或工作区目录，或直接让其读取 `SKILL.md`。
+
 ### 方式一：下载 zip（推荐）
 
 ```powershell
@@ -57,7 +61,7 @@ curl.exe -L -o gaokao-bank.zip https://codeload.github.com/jomer527/gaokao-bank/
 Expand-Archive gaokao-bank.zip -DestinationPath .
 ```
 
-把解压出的 `gaokao-bank-main` 文件夹改名为 `gaokao-bank`，放进上面任一平台的技能目录即可。
+把解压出的 `gaokao-bank-main` 文件夹改名为 `gaokao-bank`，放进任一 Agent 的技能 / 工作区目录即可。
 
 ### 方式二：git clone
 
@@ -65,7 +69,7 @@ Expand-Archive gaokao-bank.zip -DestinationPath .
 git clone https://github.com/jomer527/gaokao-bank.git
 ```
 
-把克隆出的 `gaokao-bank` 文件夹放进上面任一平台的技能目录。
+把克隆出的 `gaokao-bank` 文件夹放进任一 Agent 的技能 / 工作区目录。
 
 ## 使用
 
