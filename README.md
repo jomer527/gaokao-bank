@@ -27,12 +27,12 @@ gaokao-bank/
 
 ## 适配环境
 
-优先适配两个国内智能体环境：
+适配所有支持 `SKILL.md` 技能、具备本地命令 / Python 与浏览器能力的 Agent 环境，不绑定特定平台；优先适配豆包办公（Doubao Work）与 WorkBuddy。
 
-- **豆包办公（Doubao Work）**：安装到豆包办公的用户技能目录。
-- **WorkBuddy**：安装到 WorkBuddy 的用户技能目录。
-
-两者均可运行 S1–S5；S6 入库使用客户端资料库通道，需在已登录的豆包办公（Doubao Work）或 WorkBuddy 客户端内运行。其他支持 `SKILL.md` 的 Agent 环境也可运行 S1–S5，S6 需替换为目标平台的数据表/文件接口。
+- **S1–S5**：浏览器下载、解压、转换、结构化、知识点预标注，任何具备相应能力的 Agent 环境均可运行（Python 3 + Pillow）。
+- **S6 入库**：默认使用客户端资料库通道，需在已登录的豆包办公（Doubao Work）或 WorkBuddy 客户端内运行；其他 Agent 环境需将入库接口替换为目标平台的数据表 / 文件接口。
+- **讲评样式规范**：PPT、Word 规范不依赖平台。
+- **安装**：豆包办公、WorkBuddy 可按下面目录放置；其他 Agent 把 `gaokao-bank` 放入相应技能 / 工作区目录，或直接让其读取 `SKILL.md` 即可。
 
 ## 安装
 
