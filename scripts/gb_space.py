@@ -431,7 +431,15 @@ def cmd_report(a):
              % (sum(1 for q in qs if q["含插图"]), sum(len(q["图片"]) for q in qs)))
     L.append("| 答案 / 解析 | 缺答案 %d 题，缺解析 %d 题 |"
              % (sum(1 for q in qs if not q["答案"]), sum(1 for q in qs if not q["解析"])))
-    L.append("| 来源 | 学科网 %d 年%s真题解析版 |\n" % (a.year, cfg["subject"]))
+    zj_n = sum(1 for q in qs
+               if any(k in q for k in ("平台难度", "平台知识点", "平台档位", "档位偏差")))
+    if zj_n == 0:
+        src = "学科网 %d 年%s真题解析版" % (a.year, cfg["subject"])
+    elif zj_n == len(qs):
+        src = "组卷网（备选通道） %d 年%s真题" % (a.year, cfg["subject"])
+    else:
+        src = "学科网 + 组卷网（备选通道） %d 年%s真题" % (a.year, cfg["subject"])
+    L.append("| 来源 | %s |\n" % src)
 
     L.append("## 二、分卷明细\n")
     L.append("| 卷型 | 题量 | 结构 | 选择题分值 | 平均难度值 |")
