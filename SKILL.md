@@ -13,7 +13,7 @@ examples_en:
   - "Build a 2026 annual biology question bank from the National College Entrance Examination papers"
   - "Clean this batch of biology exam papers into a filterable question-bank table and generate an exam-review slide deck"
   - "Generate a black-and-white minimal Word exam-review handout from the question bank, with answers and explanations collected at the end"
-version: 1.3.0
+version: 1.4.0
 author: 墨梓
 agent_created: true
 ---
@@ -167,6 +167,11 @@ Y=2024                                        # 目标年份
 
 `fixup` 处理纯文本类缺陷：裸写化学式转下标（`CO2`→`CO₂`）、半角空括号转全角、选项字母后补全角句点。规则由配置的 `fixup.subscripts` 提供，只做整词替换，`pH` / `ATP` / `DNA` 这类缩写不会被误改。
 
+**组卷网收尾核对**：
+
+- `img-align` 的 `--base` 用同学年主路径基线 `q_主路径基线.json`。它遇到「基线无此题 / 图数不一致 / 缺图文件」时只打印问题、退出码仍为 0，必须看输出并处理；整年没有学科网来源时跳过回挂，并在说明文档注明图片为压缩图。
+- `gb_space.py report` 的「来源」行会按题目是否带平台字段（`平台难度`/`平台知识点`/`平台档位`）自动写：全是学科网题写学科网，全是组卷网题写「组卷网（备选通道）」，混源写「学科网 + 组卷网（备选通道）」，无需手工改。
+
 ## S5 标知识点（必须人工）
 
 ```bash
@@ -202,7 +207,7 @@ Y=2024                                        # 目标年份
 "$PY" "$GBS" doc-create --md "$W/说明.md" --title "00_$Y 题库说明" \
   --space "<空间id>" --parent "<年份文件夹id>"
 
-# 6. 全量质检（知识点评完后再跑，未填会报错）
+# 6. 全量质检（知识点评完后再跑，未填会报错；入库前形态不加 --rendered）
 "$PY" "$GB" check --q "$W/q_$Y.json"
 ```
 
@@ -216,7 +221,9 @@ Y=2024                                        # 目标年份
 
 接口通道已在包内，无需指定或查找平台脚本目录；报错 `E_NOT_WORKBUDDY` 只说明没在客户端内或未登录。
 
-`check` 默认按「入库前」形态校验：正文还是 `{{IMG:xxx}}`，只核对引用与清单是否一致。若数据已经做过 `【图N】` 替换（例如从库里导回复查），加 `--rendered`，此时还会校验图号连续、最大图号等于清单张数。
+`check` 默认按「入库前」形态校验：正文还是 `{{IMG:xxx}}`，只核对引用与清单是否一致；**未从资料库导回复查时不要加 `--rendered`**。若数据已经做过 `【图N】` 替换（例如从库里导回复查），加 `--rendered`，此时还会校验图号连续、最大图号等于清单张数。
+
+`check` 的自动校验只覆盖：题目ID去重、裸写化学式/半角空括号、缺答缺析、知识点非空、题号连续、图片引用与清单。它不校验选项数、选择题总分、题型/专题枚举和字段类型；这些按「人工检查点」逐卷核对，不能只看 `check` 全绿就入库。
 
 ## 人工检查点
 
