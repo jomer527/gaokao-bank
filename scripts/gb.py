@@ -390,8 +390,8 @@ def _finalize(cfg, code, num, body, ans, exp, sec):
             ans = body[ai + len("【答案】"):].strip()
         body = body[:ai].strip()
     stem, opts = body, ""
-    mo = re.search(r"(?<![A-Za-z])A\s*[.．](?=\s|$)", body)
-    last = re.search(r"(?<![A-Za-z])%s\s*[.．](?=\s|$)" % letters[-1], body)
+    mo = re.search(r"(?<![A-Za-z])A\s*[.．]", body)
+    last = re.search(r"(?<![A-Za-z])%s\s*[.．]" % letters[-1], body)
     if mo and last:
         stem, opts = body[:mo.start()].strip(), body[mo.start():].strip()
     qtype, qscore = sec or (None, 0)
@@ -959,22 +959,23 @@ def cmd_check(a):
         if nokp:
             problems.append("知识点未填 %d 题：%s" % (len(nokp), nokp[:5]))
 
-    if any("平台难度" in q for q in qs):
-        bad = [q["题目ID"] for q in qs if not (0 < float(q.get("平台难度") or 0) <= 1)]
+    platform_qs = [q for q in qs if any(k in q for k in ("平台难度", "平台知识点", "平台档位", "档位偏差"))]
+    if platform_qs:
+        bad = [q["题目ID"] for q in platform_qs if "平台难度" in q and not (0 < float(q.get("平台难度") or 0) <= 1)]
         if bad:
             problems.append("平台难度缺失或越界 %d 题：%s" % (len(bad), bad[:5]))
-        nkp = [q["题目ID"] for q in qs if "平台知识点" in q and not q["平台知识点"]]
+        nkp = [q["题目ID"] for q in platform_qs if "平台知识点" in q and not q["平台知识点"]]
         if nkp:
             problems.append("平台知识点为空 %d 题：%s" % (len(nkp), nkp[:5]))
         # 平台难度是档位代表值，整卷同值属正常（2022 全国甲卷 12 题全 0.65），
         # 但意味着这一卷没有逐题区分度，只是提醒、不算缺陷。
-        for vol in dict.fromkeys(q["卷型"] for q in qs):
+        for vol in dict.fromkeys(q["卷型"] for q in platform_qs):
             vals = {round(float(q.get("平台难度") or 0), 2)
-                    for q in qs if q["卷型"] == vol and q.get("平台难度")}
+                    for q in platform_qs if q["卷型"] == vol and q.get("平台难度")}
             if len(vals) == 1:
                 warns.append("%s 平台难度整卷同值 %.2f，逐题区分依赖公式估值"
                              % (vol, vals.pop()))
-        dev = [q["题目ID"] for q in qs if q.get("档位偏差")]
+        dev = [q["题目ID"] for q in platform_qs if q.get("档位偏差")]
         if dev:
             warns.append("平台与公式档位不一致 %d 题（建议人工复核）：%s"
                          % (len(dev), "、".join(dev[:6])))
